@@ -1,19 +1,19 @@
-﻿{
-    "title":  "MiniMate",
-    "description":  "Chess puzzle meets brain challenge - move smart, dodge enemies, collect stars! Guide your chess piece from Start to Finish across a grid board packed with traps, enemies, and challenges. Simple to learn, tough to master.",
-    "coverImage":  "/images/games/mini-mate/coverImage.png",
-    "platforms":  [
-                      "Android",
-                      "iOS"
-                  ],
-    "engine":  "Unity",
-    "genre":  "Puzzle Strategy",
-    "language":  "en",
-    "status":  "in-development",
-    "isFeatured":  true,
-    "releaseDate":  null,
-    "websiteUrl":  "",
-    "wishlistUrl":  "",
-    "demoUrl":  "",
-    "downloadUrl":  ""
+{
+  "title": "MiniMate",
+  "description": "A bite-sized chess puzzle where every move counts. Play the browser prototype or try the Android beta on itch.io.",
+  "coverImage": "/images/games/mini-mate/coverImage.png",
+  "platforms": [
+    "Web",
+    "Android"
+  ],
+  "engine": "Unity",
+  "genre": "Puzzle Strategy",
+  "language": "en",
+  "status": "in-development",
+  "isFeatured": true,
+  "releaseDate": null,
+  "websiteUrl": "",
+  "wishlistUrl": "",
+  "demoUrl": "https://ariversestudio.itch.io/minimate",
+  "downloadUrl": ""
 }

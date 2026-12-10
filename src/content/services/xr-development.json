@@ -1,0 +1,13 @@
+{
+  "title": "XR Development",
+  "order": 5,
+  "description": "VR and AR experiences for education, culture, and training, from concept to testing on headsets and mobile devices.",
+  "image": "/images/services/xr-bg.jpg",
+  "icon": "academic",
+  "capabilities": [
+    "Virtual Reality",
+    "Augmented Reality",
+    "Interactive Learning",
+    "3D Simulation"
+  ]
+}

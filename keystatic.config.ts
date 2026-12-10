@@ -71,6 +71,15 @@ export default config({
                     ],
                     defaultValue: 'in-development',
                 }),
+                projectType: fields.select({
+                    label: 'Project Type',
+                    options: [
+                        { label: 'Game', value: 'game' },
+                        { label: 'Client & Community Work', value: 'client-work' },
+                        { label: 'Studio Tool', value: 'studio-tool' },
+                    ],
+                    defaultValue: 'game',
+                }),
                 isFeatured: fields.checkbox({ label: 'Featured on Homepage', defaultValue: false }),
                 releaseDate: fields.date({ label: 'Release Date' }),
                 websiteUrl: fields.text({ label: 'Live / Website URL', defaultValue: '' }),
@@ -297,7 +306,7 @@ export default config({
                         title: fields.text({ label: 'Title' }),
                         description: fields.text({ label: 'Description', multiline: true }),
                         thumbnail: fields.text({ label: 'Thumbnail Path', description: 'Path under /public, e.g. /images/logo.png' }),
-                        downloadUrl: fields.text({ label: 'Download URL', description: 'Leave empty to use the presskit folder URL.' }),
+                        downloadUrl: fields.text({ label: 'Download URL', description: 'Direct asset link or public source page. Leave empty to hide the asset button.' }),
                         type: fields.select({
                             label: 'Type',
                             options: [

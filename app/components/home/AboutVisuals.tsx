@@ -50,9 +50,11 @@ export default function AboutVisuals() {
       >
         <span className="w-2 h-2 rounded-full bg-accent animate-pulse shrink-0" />
         <p className="text-foreground/40 text-xs tracking-wide">
-          In production:{" "}
           <span className="text-foreground/65 font-semibold">Nightwatch at the Museum</span>
-          {" "}- Steam, Q3 2026
+          {" "}<span aria-hidden="true">·</span>{" "}
+          <a href="https://store.steampowered.com/app/5153370/Nightwatch_at_The_Museum_Demo/" className="font-semibold text-accent underline underline-offset-4">
+            Play the Steam demo
+          </a>
         </p>
       </motion.div>
 

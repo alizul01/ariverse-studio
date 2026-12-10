@@ -5,6 +5,7 @@ import FadeIn from "../../components/animations/FadeIn";
 import StaggerContainer, { StaggerItem } from "../../components/animations/StaggerContainer";
 import { HeartIcon, SparklesIcon, GlobeAltIcon } from "@heroicons/react/24/outline";
 import Image from "next/image";
+import { studioFacts } from "../../../lib/studio-facts";
 
 export default function AboutPage() {
     const values = [
@@ -25,18 +26,12 @@ export default function AboutPage() {
         }
     ];
 
-    const milestones = [
-        { year: "2023", event: "Mission Start: Ariverse Studio founded in Malang." },
-        { year: "2024", event: "Achievement Unlocked: Won 'Best Indie' at Compfest." },
-        { year: "2025", event: "Level Up: Officially a Legal Entity." },
-        { year: "2026", event: "The Journey Continues: Expanding our universe and launching new titles." }
-    ];
 
     return (
         <div className="pb-40">
             <PageHeader
                 title="Our Story"
-                description="We are a collective of explorers, creators, and engineers dedicated to forging the next generation of digital universes."
+                description="An independent game and software studio founded in Malang, Indonesia."
                 breadcrumbs={[{ label: "About", href: "/about" }]}
             />
 
@@ -55,29 +50,29 @@ export default function AboutPage() {
                                 </h2>
                                 <div className="text-lg text-foreground/70 leading-relaxed mb-10 space-y-6">
                                     <p>
-                                        We turn ordinary into extraordinary through immersive storytelling, engaging gameplay, and unique experiences.
+                                        {studioFacts.summary}
                                     </p>
                                     <p>
-                                        At Ariverse Studio, we are driven by our passion and vision for created immersive products that are not only entertaining but also impactful. We believe that games can be a <span className="text-accent font-bold italic">powerful</span> medium for any message, and we are here to help you deliver it.
+                                        Our games range from Nightwatch at the Museum, a horror game set in Indonesia, to Litter Factory, a co-op game about recycling developed with Let&apos;s Play Indonesia.
                                     </p>
                                     <p>
-                                        We believe that each of us is an astronaut, exploring the universe of creativity and imagination. We are here to turn the ordinary into extraordinary and make a difference.
+                                        Our other work spans math learning with Soulmath by Butet Mengajar, virtual gamelan, and training for game developers in East Java.
                                     </p>
                                 </div>
                                 <div className="flex items-center gap-6">
                                     <div className="flex flex-col">
-                                        <span className="text-3xl font-bold text-foreground">24</span>
-                                        <span className="text-[10px] font-black text-accent tracking-widest uppercase">Explorers</span>
+                                        <span className="text-3xl font-bold text-foreground">2023</span>
+                                        <span className="text-[10px] font-black text-accent tracking-widest uppercase">Founded</span>
                                     </div>
                                     <div className="w-px h-10 bg-foreground/10" />
                                     <div className="flex flex-col">
-                                        <span className="text-3xl font-bold text-foreground">03</span>
-                                        <span className="text-[10px] font-black text-accent tracking-widest uppercase">Active Worlds</span>
+                                        <span className="text-3xl font-bold text-foreground">Malang</span>
+                                        <span className="text-[10px] font-black text-accent tracking-widest uppercase">Based In</span>
                                     </div>
                                     <div className="w-px h-10 bg-foreground/10" />
                                     <div className="flex flex-col">
-                                        <span className="text-3xl font-bold text-foreground">03+</span>
-                                        <span className="text-[10px] font-black text-accent tracking-widest uppercase">Years Orbit</span>
+                                        <span className="text-3xl font-bold text-foreground">Games + Tech</span>
+                                        <span className="text-[10px] font-black text-accent tracking-widest uppercase">What We Build</span>
                                     </div>
                                 </div>
                             </div>
@@ -128,8 +123,8 @@ export default function AboutPage() {
                             <h2 className="text-4xl font-bold text-foreground tracking-tighter uppercase sticky top-32">The Orbit<br /><span className="text-accent">Timeline</span></h2>
                         </div>
                         <div className="lg:w-2/3 space-y-12 relative border-l border-foreground/10 ml-4 lg:ml-0 pl-10 pr-4">
-                            {milestones.map((m, i) => (
-                                <FadeIn key={i} className="relative group">
+                            {studioFacts.milestones.map((m) => (
+                                <FadeIn key={m.year} className="relative group">
                                     <div className="absolute -left-[51px] top-2 w-5 h-5 rounded-full bg-background border-2 border-accent group-hover:scale-150 transition-transform duration-300 shadow-[0_0_15px_rgba(226,73,75,0.5)]" />
                                     <div className="space-y-2">
                                         <span className="text-accent text-xl font-black italic tracking-widest uppercase">{m.year}</span>

@@ -20,13 +20,13 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
     title: "Services",
-    description: "Professional game development and gamification services. Unreal Engine, 3D Art, and immersive interactive experiences for your business.",
+    description: "Game development, XR, gamification, software, and 2D/3D art for education, culture, and business.",
     alternates: {
         canonical: "/services",
     },
     openGraph: {
         title: "Services | Ariverse Studio",
-        description: "Professional game development and gamification services. Unreal Engine, 3D Art, and immersive interactive experiences for your business.",
+        description: "Game development, XR, gamification, software, and 2D/3D art for education, culture, and business.",
         url: 'https://ariversestudio.com/services',
         images: ["/images/services/our-service/FullCycleServices-NOVA.jpg"],
     },
@@ -58,7 +58,7 @@ export default async function ServicesPage() {
         <div className="pb-40">
             <PageHeader
                 title="Our Services"
-                description="We transform your ideas into immersive digital realities using cutting-edge technology and creative expertise."
+                description="We build games, VR and AR experiences, software, and interactive learning tools for partners."
                 breadcrumbs={[{ label: "Services", href: "/services" }]}
             />
 

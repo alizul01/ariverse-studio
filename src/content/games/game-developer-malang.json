@@ -1,13 +1,15 @@
-﻿{
-    "title":  "Game Developer Malang",
-    "description":  "The official community hub for one of Indonesia\u0027s most active game development communities - home to 500+ developers and 12+ indie studios, built with a headless CMS for effortless content management.",
-    "coverImage":  "/images/games/game-developer-malang/coverImage.jpg",
-    "platforms":  [
-                      "Web"
-                  ],
-    "engine":  "Next.js",
-    "genre":  "Community Platform",
-    "language":  "en",
-    "status":  "released",
-    "isFeatured":  false
+{
+  "projectType": "client-work",
+  "title": "Game Developer Malang",
+  "description": "The community hub for game developers in Malang, with event registration, a studio directory, and community resources.",
+  "coverImage": "/images/games/game-developer-malang/coverImage.jpg",
+  "platforms": [
+    "Web"
+  ],
+  "engine": "Next.js",
+  "genre": "Community Platform",
+  "language": "en",
+  "status": "released",
+  "isFeatured": false,
+  "websiteUrl": "https://www.gamedevmalang.com/"
 }

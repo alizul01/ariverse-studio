@@ -70,6 +70,7 @@ export default async function GameDetailPage({ params }: GameDetailPageProps) {
         downloadUrl: game.downloadUrl,
         language: game.language,
     });
+    const detailCtas = ctas.filter((cta) => cta.href !== `/games/${slug}`);
     const languageMeta = getLanguageMeta(game.language);
 
     return (
@@ -111,7 +112,7 @@ export default async function GameDetailPage({ params }: GameDetailPageProps) {
                             </p>
 
                             <div className="mt-8 flex flex-col gap-3">
-                                {ctas.map((cta) => (
+                                {detailCtas.map((cta) => (
                                     <GameActionLink
                                         key={`${cta.label}-${cta.href}`}
                                         href={cta.href}

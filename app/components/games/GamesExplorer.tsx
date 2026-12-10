@@ -8,7 +8,14 @@ import GameStatusBadge from "../ui/GameStatusBadge";
 import LanguageBadge from "../ui/LanguageBadge";
 import { getGameCtas, getStatusSortRank } from "../../../lib/game-presentation";
 
+const projectTypes = [
+    { value: "game", label: "Games" },
+    { value: "client-work", label: "Client & Community Work" },
+    { value: "studio-tool", label: "Studio Tools" },
+] as const;
+
 type GameCard = {
+    projectType: (typeof projectTypes)[number]["value"];
     slug: string;
     title: string;
     description: string;
@@ -74,10 +81,12 @@ function SelectField({
 
 export default function GamesExplorer({ games }: { games: GameCard[] }) {
     const [filters, setFilters] = useState<FilterState>(defaultFilters);
+    const [projectType, setProjectType] = useState<GameCard["projectType"]>("game");
+    const visibleProjects = games.filter((game) => game.projectType === projectType);
 
     const statusOptions = [
         { label: "All statuses", value: "all" },
-        ...Array.from(new Set(games.map((game) => game.status))).map((status) => ({
+        ...Array.from(new Set(visibleProjects.map((game) => game.status))).map((status) => ({
             label: status.replace(/-/g, " "),
             value: status,
         })),
@@ -85,7 +94,7 @@ export default function GamesExplorer({ games }: { games: GameCard[] }) {
 
     const platformOptions = [
         { label: "All platforms", value: "all" },
-        ...Array.from(new Set(games.flatMap((game) => game.platforms))).sort().map((platform) => ({
+        ...Array.from(new Set(visibleProjects.flatMap((game) => game.platforms))).sort().map((platform) => ({
             label: platform,
             value: platform,
         })),
@@ -93,7 +102,7 @@ export default function GamesExplorer({ games }: { games: GameCard[] }) {
 
     const engineOptions = [
         { label: "All engines", value: "all" },
-        ...Array.from(new Set(games.map((game) => game.engine))).sort().map((engine) => ({
+        ...Array.from(new Set(visibleProjects.map((game) => game.engine))).sort().map((engine) => ({
             label: engine,
             value: engine,
         })),
@@ -101,7 +110,7 @@ export default function GamesExplorer({ games }: { games: GameCard[] }) {
 
     const genreOptions = [
         { label: "All genres", value: "all" },
-        ...Array.from(new Set(games.map((game) => game.genre))).sort().map((genre) => ({
+        ...Array.from(new Set(visibleProjects.map((game) => game.genre))).sort().map((genre) => ({
             label: genre,
             value: genre,
         })),
@@ -115,7 +124,7 @@ export default function GamesExplorer({ games }: { games: GameCard[] }) {
         { label: "Z-A", value: "title-desc" },
     ];
 
-    const filteredGames = games
+    const filteredGames = visibleProjects
         .filter((game) => filters.status === "all" || game.status === filters.status)
         .filter((game) => filters.platform === "all" || game.platforms.includes(filters.platform))
         .filter((game) => filters.engine === "all" || game.engine === filters.engine)
@@ -149,6 +158,23 @@ export default function GamesExplorer({ games }: { games: GameCard[] }) {
 
     return (
         <div className="space-y-10">
+            <div role="group" aria-label="Project type" className="flex flex-wrap gap-2">
+                {projectTypes.map(({ value, label }) => (
+                    <button
+                        key={value}
+                        type="button"
+                        aria-pressed={projectType === value}
+                        onClick={() => {
+                            if (projectType === value) return;
+                            setProjectType(value);
+                            setFilters(defaultFilters);
+                        }}
+                        className="rounded-full border border-foreground/15 px-4 py-2 text-sm font-semibold transition-colors hover:border-accent aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-white"
+                    >
+                        {label}
+                    </button>
+                ))}
+            </div>
             <section className="rounded-[2rem] border border-foreground/10 bg-foreground/[0.03] p-6 md:p-8">
                 <div className="flex flex-col gap-6">
                     <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
@@ -158,7 +184,7 @@ export default function GamesExplorer({ games }: { games: GameCard[] }) {
                                 Browse Projects
                             </div>
                             <p className="text-sm leading-relaxed text-foreground/60">
-                                Interface copy stays in English. Each project keeps its original writing language, and we mark it clearly with EN or ID so the mix feels intentional instead of messy.
+                                Filter by status, platform, engine, or genre. Each project shows the language of its write-up.
                             </p>
                         </div>
                         <div className="flex items-center gap-3 text-sm text-foreground/45">
@@ -190,7 +216,7 @@ export default function GamesExplorer({ games }: { games: GameCard[] }) {
                 <div className="rounded-[2rem] border border-dashed border-foreground/15 bg-background px-6 py-16 text-center">
                     <p className="text-lg font-bold uppercase tracking-[0.12em] text-foreground">No matching projects</p>
                     <p className="mt-3 text-sm text-foreground/50">
-                        Try widening one of the filters to bring more games back into view.
+                        Try widening one of the filters to see more projects.
                     </p>
                 </div>
             ) : (

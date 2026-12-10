@@ -52,12 +52,16 @@ function buildStructuredCtas(game: GamePresentation): GameCta[] {
         ctas.push({ label: "Wishlist Now", href: game.wishlistUrl, external: isExternalUrl(game.wishlistUrl), variant: "primary" });
     }
     if (game.demoUrl) {
-        ctas.push({ label: "Play Demo", href: game.demoUrl, external: isExternalUrl(game.demoUrl), variant: ctas.length === 0 ? "primary" : "secondary" });
+        ctas.push({ label: game.slug === "minimate" ? "Play Browser Prototype" : "Play Demo", href: game.demoUrl, external: isExternalUrl(game.demoUrl), variant: ctas.length === 0 ? "primary" : "secondary" });
     }
     if (game.downloadUrl) {
-        const downloadLabel = game.platforms.includes("Android") || game.platforms.includes("iOS")
-            ? "Open Store"
-            : "Download Now";
+        const downloadLabel = game.downloadUrl.startsWith("https://play.google.com/")
+            ? "Get it on Google Play"
+            : game.downloadUrl.startsWith("https://ariversestudio.itch.io/")
+              ? "Download on itch.io"
+              : game.platforms.some((platform) => platform === "Android" || platform === "iOS")
+                ? "Open Store"
+                : "Download Now";
         ctas.push({ label: downloadLabel, href: game.downloadUrl, external: isExternalUrl(game.downloadUrl), variant: ctas.length === 0 ? "primary" : "secondary" });
     }
     if (game.websiteUrl) {
@@ -71,11 +75,7 @@ function buildStructuredCtas(game: GamePresentation): GameCta[] {
 export function getGameCtas(game: GamePresentation): GameCta[] {
     const structured = buildStructuredCtas(game);
 
-    if (structured.length > 0) {
-        return structured.slice(0, 3);
-    }
-
-    const ctas: GameCta[] = [
+    const ctas: GameCta[] = structured.length > 0 ? structured.slice(0, 3) : [
         {
             label: "Check Details",
             href: `/games/${game.slug}`,

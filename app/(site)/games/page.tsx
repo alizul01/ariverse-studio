@@ -5,21 +5,21 @@ import GamesExplorer from "../../components/games/GamesExplorer";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-    title: "Our Games",
-    description: "Explore the immersive worlds created by Ariverse Studio. Filter by platform, engine, genre, and status to find the right project faster.",
+    title: "Studio Portfolio",
+    description: "Browse original games, client and community projects, and in-house tools from Ariverse Studio.",
     alternates: {
         canonical: "/games",
     },
     openGraph: {
-        title: "Our Games | Ariverse Studio",
-        description: "Explore the immersive worlds created by Ariverse Studio. Filter by platform, engine, genre, and status to find the right project faster.",
+        title: "Studio Portfolio | Ariverse Studio",
+        description: "Browse original games, client and community projects, and in-house tools from Ariverse Studio.",
         url: "https://ariversestudio.com/games",
         images: ["/images/placeholders/games-header.jpg"],
     },
     twitter: {
         card: "summary_large_image",
-        title: "Our Games | Ariverse Studio",
-        description: "Explore releases and upcoming titles from Ariverse Studio.",
+        title: "Studio Portfolio | Ariverse Studio",
+        description: "Explore Ariverse Studio’s games, client work, and studio tools.",
         images: ["/images/placeholders/games-header.jpg"],
     },
 };
@@ -29,6 +29,7 @@ export default async function GamesPage() {
     const gameCards = games.map((game) => ({
         slug: game.slug,
         title: game.entry.title,
+        projectType: game.entry.projectType,
         description: game.entry.description,
         coverImage: game.entry.coverImage || "/images/placeholders/game-cover.jpg",
         platforms: [...game.entry.platforms],
@@ -46,8 +47,8 @@ export default async function GamesPage() {
     return (
         <div className="pb-40">
             <PageHeader
-                title="Our Games"
-                description="Browse the studio's portfolio by platform, engine, genre, and release stage."
+                title="Studio Portfolio"
+                description="Explore original games, projects built with clients and communities, and tools we develop in-house."
                 breadcrumbs={[{ label: "Games", href: "/games" }]}
             />
 

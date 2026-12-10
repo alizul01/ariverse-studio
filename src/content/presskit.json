@@ -1,14 +1,15 @@
 {
   "driveUrl": "https://drive.google.com/drive/folders/1LjpbRZXHdLz7D-Uu-Xrl1kuYp_hgzvEO?usp=sharing",
   "foundingDate": "2023",
-  "location": "Malang, Indonesia",
-  "teamSize": "15 Explorers",
-  "founder": "Ali Zulfikar",
-  "mission": "To forge digital universes that challenge reality and inspire exploration.",
+  "location": "Malang, East Java, Indonesia",
+  "teamSize": "",
+  "founder": "Muhammad Ali Zulfikar",
+  "mission": "An independent game studio making original games, VR, AR, and gamified experiences for education, culture, and business partners.",
   "activeProjects": [
-    "ArivoFinance",
-    "MiniMate",
-    "Nightwatch at The Museum"
+    "Nightwatch at the Museum",
+    "Litter Factory",
+    "AleXela",
+    "MiniMate"
   ],
   "techStack": [
     "Unity",
@@ -18,44 +19,60 @@
   ],
   "assets": [
     {
-      "title": "Ariverse Studio Logo Kit",
-      "description": "Official Ariverse Studio logo files in SVG, PNG, and AI formats for light and dark use cases.",
+      "title": "Studio Logo Kit",
+      "description": "Official studio logos in the public logo folder.",
       "thumbnail": "/images/logo.png",
-      "downloadUrl": "",
+      "downloadUrl": "https://drive.google.com/drive/folders/1LjpbRZXHdLz7D-Uu-Xrl1kuYp_hgzvEO?usp=sharing",
       "type": "Logo",
-      "fileSize": "4.2 MB"
+      "fileSize": ""
     },
     {
-      "title": "Game Media - Nightwatch at the Museum",
-      "description": "Key art and project media for Ariverse Studio's psychological horror title.",
+      "title": "Nightwatch at the Museum",
+      "description": "Official screenshots, trailer, and game information on Steam.",
       "thumbnail": "/images/games/nightwatch-at-the-museum/coverImage.png",
-      "downloadUrl": "",
+      "downloadUrl": "https://store.steampowered.com/app/4483010/Nightwatch_at_The_Museum/",
       "type": "Screenshot",
-      "fileSize": "15.5 MB"
+      "fileSize": ""
     },
     {
-      "title": "Game Media - MiniMate",
-      "description": "Puzzle strategy game cover art and supporting media.",
+      "title": "MiniMate",
+      "description": "Cover art and information about the studio’s mobile chess puzzle project.",
       "thumbnail": "/images/games/mini-mate/coverImage.png",
-      "downloadUrl": "",
+      "downloadUrl": "/games/minimate",
       "type": "Screenshot",
-      "fileSize": "22 MB"
+      "fileSize": ""
     },
     {
       "title": "Studio Press Coverage",
-      "description": "Selected media coverage and editorial screenshots featuring Ariverse Studio.",
+      "description": "ANTARA Jawa Timur’s photo essay on Malang’s creative industry, published 20 January 2026.",
       "thumbnail": "/images/press/foto-cerita-geliat-imajinasi-digital-di-kota-kreatif/screenshot.jpg",
-      "downloadUrl": "",
+      "downloadUrl": "https://jatim.antaranews.com/foto/1025130/foto-cerita-geliat-imajinasi-digital-di-kota-kreatif",
       "type": "Screenshot",
-      "fileSize": "35 MB"
+      "fileSize": ""
     },
     {
       "title": "Studio Fact Sheet",
-      "description": "Key studio facts, contact information, leadership bio, and current project summary.",
+      "description": "Studio facts, project highlights, and the press contact.",
       "thumbnail": "/images/header/about-header.jpg",
-      "downloadUrl": "",
+      "downloadUrl": "#studio-facts",
       "type": "Document",
-      "fileSize": "1.1 MB"
+      "fileSize": ""
+    },
+    {
+      "title": "Litter Factory in TIMES Indonesia",
+      "description": "A July 2024 feature on the co-op recycling project and its origins at Politeknik Negeri Malang.",
+      "thumbnail": "/images/games/litter-factory/coverImage.png",
+      "downloadUrl": "https://malang.times.co.id/news/pendidikan/gdbgfzj0v6/litter-factory-gim-edukasi-penuh-tantangan-karya-mahasiswa-teknik-informatika-polinema-malang",
+      "type": "Document",
+      "fileSize": ""
+    },
+    {
+      "title": "Nightwatch in KAORI Nusantara",
+      "description": "An introduction to the Malang-made psychological horror game, published 18 June 2026.",
+      "thumbnail": "/images/games/nightwatch-at-the-museum/coverImage.png",
+      "downloadUrl": "https://www.kaorinusantara.or.id/english/29241/introducing-nightwatch-at-the-museum-a-psychological-horror-game-from-malang-based-indie-developer",
+      "type": "Document",
+      "fileSize": ""
     }
   ]
 }

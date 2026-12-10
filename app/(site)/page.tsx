@@ -3,6 +3,7 @@ import Image from "next/image";
 import FadeIn from "../components/animations/FadeIn";
 import CTA from "../components/ui/CTA";
 import { reader } from "../../lib/keystatic";
+import { studioFacts } from "../../lib/studio-facts";
 import GameShowcase from "../components/home/GameShowcase";
 import HeroSection from "../components/home/HeroSection";
 import AboutVisuals from "../components/home/AboutVisuals";
@@ -12,7 +13,8 @@ import CompanyProfileVideo from "../components/home/CompanyProfileVideo";
 
 export default async function Home() {
   const gamesData = await reader.collections.games.all();
-  const featuredGames = gamesData
+  const originalGames = gamesData.filter((game) => game.entry.projectType === "game");
+  const featuredGames = originalGames
     .filter((game) => game.entry.isFeatured)
     .map((game) => ({
       title: game.entry.title,
@@ -21,7 +23,7 @@ export default async function Home() {
       slug: game.slug,
       image: game.entry.coverImage || "/images/placeholder.jpg",
     }));
-  const games = (featuredGames.length > 0 ? featuredGames : gamesData.slice(0, 6).map((game) => ({
+  const games = (featuredGames.length > 0 ? featuredGames : originalGames.slice(0, 6).map((game) => ({
     title: game.entry.title,
     description: game.entry.description,
     platforms: game.entry.platforms,
@@ -109,17 +111,15 @@ export default async function Home() {
 
               {/* Description */}
               <p className="text-lg text-foreground/55 leading-relaxed mb-12 max-w-lg">
-                Ariverse Studio is an indie game studio from Malang, Indonesia.
-                We make games rooted in local culture - stories that feel
-                familiar to locals and intriguing to the world.
+                {studioFacts.summary}
               </p>
 
               {/* Stats row - no boxes, just dividers */}
               <div className="flex items-stretch divide-x divide-foreground/10 mb-12">
                 {[
-                  { num: "2023", label: "Founded" },
+                  { num: studioFacts.founded, label: "Founded" },
                   { num: "Malang", label: "Based In" },
-                  { num: "Games & Apps", label: "Focus" },
+                  { num: "Games + Tech", label: "What We Build" },
                 ].map((s, i) => (
                   <div key={s.label} className={`flex flex-col gap-1.5 ${i === 0 ? "pr-8" : "px-8"}`}>
                     <span className="text-foreground font-black text-xl tracking-tight leading-none">{s.num}</span>

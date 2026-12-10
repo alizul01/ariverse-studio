@@ -2,6 +2,7 @@ import PageHeader from "../../components/ui/PageHeader";
 import FadeIn from "../../components/animations/FadeIn";
 import StaggerContainer, { StaggerItem } from "../../components/animations/StaggerContainer";
 import { reader } from "../../../lib/keystatic";
+import { studioFacts } from "../../../lib/studio-facts";
 import Image from "next/image";
 import {
     CloudArrowDownIcon,
@@ -35,10 +36,10 @@ export default async function PresskitPage() {
                             <div className="relative z-10 max-w-2xl mx-auto">
                                 <CloudArrowDownIcon className="w-16 h-16 text-[#E2494B] mx-auto mb-8 animate-bounce" />
                                 <h2 className="text-3xl md:text-5xl font-black text-[#FCEBD7] tracking-tighter uppercase mb-6">
-                                    The Explorer&apos;s Media Kit
+                                    Ariverse Studio Logo Kit
                                 </h2>
                                 <p className="text-[#FCEBD7]/60 text-lg mb-10">
-                                    Download the complete studio package including high-res logos, project media, and studio fact sheets (78 MB).
+                                    Find the official studio logos in our public Drive folder. Game media, coverage, and studio facts are linked below.
                                 </p>
                                 <a
                                     href={presskitDriveUrl}
@@ -46,7 +47,7 @@ export default async function PresskitPage() {
                                     rel="noopener noreferrer"
                                     className="inline-block bg-[#E2494B] text-[#FCEBD7] px-12 py-5 rounded-full font-black tracking-widest text-sm hover:scale-105 transition-transform shadow-[0_10px_40px_rgba(226,73,75,0.4)] uppercase"
                                 >
-                                    Open Full Presskit
+                                    Open Logo Folder
                                 </a>
                             </div>
                         </div>
@@ -85,19 +86,19 @@ export default async function PresskitPage() {
                                     <div className="p-8">
                                         <div className="flex justify-between items-start mb-4">
                                             <h3 className="text-xl font-bold text-foreground group-hover:text-[#E2494B] transition-colors">{asset.title}</h3>
-                                            <span className="text-foreground/30 text-[10px] font-bold mt-1 uppercase">{asset.fileSize}</span>
+                                            {asset.fileSize && <span className="text-foreground/30 text-[10px] font-bold mt-1 uppercase">{asset.fileSize}</span>}
                                         </div>
                                         <p className="text-foreground/50 text-sm mb-8 leading-relaxed line-clamp-2">
                                             {asset.description}
                                         </p>
-                                        <a
-                                            href={asset.downloadUrl || presskitDriveUrl}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
+                                        {asset.downloadUrl && <a
+                                            href={asset.downloadUrl}
+                                            target={asset.downloadUrl.startsWith("https://") ? "_blank" : undefined}
+                                            rel={asset.downloadUrl.startsWith("https://") ? "noopener noreferrer" : undefined}
                                             className="w-full flex items-center justify-center gap-3 bg-foreground/5 border border-foreground/10 text-foreground py-4 rounded-xl text-xs font-bold tracking-widest uppercase hover:bg-[#E2494B] hover:border-[#E2494B] hover:text-[#FCEBD7] transition-all"
                                         >
-                                            <ArrowDownTrayIcon className="w-4 h-4" /> Open Asset
-                                        </a>
+                                            <ArrowDownTrayIcon className="w-4 h-4" /> Open {asset.title}
+                                        </a>}
                                     </div>
                                 </StaggerItem>
                             ))}
@@ -105,28 +106,39 @@ export default async function PresskitPage() {
                     </div>
 
                     {/* Studio Intel (Right Col) */}
-                    <aside>
+                    <aside id="studio-facts" className="scroll-mt-28">
                         <FadeIn>
                             <div className="bg-[#250804] border border-[#61422D]/20 rounded-[2.5rem] p-10 sticky top-32">
                                 <div className="flex items-center gap-4 mb-10">
                                     <div className="w-10 h-10 rounded-xl bg-[#E2494B]/10 border border-[#E2494B]/20 flex items-center justify-center text-[#E2494B]">
                                         <InformationCircleIcon className="w-6 h-6" />
                                     </div>
-                                    <h2 className="text-2xl font-bold text-[#FCEBD7] tracking-tighter uppercase">Studio Intel</h2>
+                                    <h2 className="text-2xl font-bold text-[#FCEBD7] tracking-tighter uppercase">Studio Facts</h2>
                                 </div>
 
+                                <p className="mb-8 text-sm leading-relaxed text-[#FCEBD7]/70">{studioInfo.mission || studioFacts.summary}</p>
                                 <div className="space-y-8">
                                     <div className="space-y-2">
                                         <p className="text-[10px] font-black text-[#E2494B] tracking-[0.2em] uppercase">Founded</p>
-                                        <p className="text-[#FCEBD7] font-bold text-lg">{studioInfo.foundingDate}</p>
+                                        <p className="text-[#FCEBD7] font-bold text-lg">{studioInfo.foundingDate || studioFacts.founded}</p>
                                     </div>
                                     <div className="space-y-2">
                                         <p className="text-[10px] font-black text-[#E2494B] tracking-[0.2em] uppercase">Headquarters</p>
-                                        <p className="text-[#FCEBD7] font-bold text-lg">{studioInfo.location}</p>
+                                        <p className="text-[#FCEBD7] font-bold text-lg">{studioInfo.location || studioFacts.location}</p>
                                     </div>
                                     <div className="space-y-2">
                                         <p className="text-[10px] font-black text-[#E2494B] tracking-[0.2em] uppercase">Founder & CEO</p>
-                                        <p className="text-[#FCEBD7] font-bold text-lg">{studioInfo.founder}</p>
+                                        <p className="text-[#FCEBD7] font-bold text-lg">{studioInfo.founder || studioFacts.founder}</p>
+                                    </div>
+
+                                    <div className="space-y-2">
+                                        <p className="text-[10px] font-black text-[#E2494B] tracking-[0.2em] uppercase">Legal entity</p>
+                                        <p className="text-[#FCEBD7] font-bold">{studioFacts.legalName}</p>
+                                        <p className="text-sm text-[#FCEBD7]/70">Registered {studioFacts.legalRegistration}</p>
+                                    </div>
+                                    <div className="space-y-2">
+                                        <p className="text-[10px] font-black text-[#E2494B] tracking-[0.2em] uppercase">Recognition</p>
+                                        <p className="text-[#FCEBD7] font-bold">{studioFacts.recognition}</p>
                                     </div>
 
                                     <div className="pt-8 border-t border-[#61422D]/20 space-y-4">

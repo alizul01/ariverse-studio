@@ -96,7 +96,7 @@ export default function GameShowcase({ games }: { games: Game[] }) {
                         From Our Universe
                     </h2>
                     <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#101010]/45">
-                        A curated lineup from the projects we want front and center on the homepage.
+                        Original games from our studio, from Indonesian folk horror to co-op recycling and mirror-world puzzles.
                     </p>
                 </div>
 
